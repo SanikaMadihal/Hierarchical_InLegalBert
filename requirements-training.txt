@@ -1,0 +1,13 @@
+-r requirements.txt
+
+# Additional dependencies imported by train_legal.py
+datasets
+huggingface_hub
+matplotlib
+nltk
+numpy
+scikit-learn
+scipy
+seaborn
+tqdm
+truststore

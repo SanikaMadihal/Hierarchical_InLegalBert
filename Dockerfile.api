@@ -1,0 +1,19 @@
+# Use slim python image representing local environment
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application files
+# Note: we copy the `best_model.pt` so it is baked into the container architecture
+COPY model/ ./model/
+COPY app.py .
+COPY best_model.pt .
+
+EXPOSE 8000
+
+# Start Uvicorn
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: legal-ai-backend
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    # Depending on the system, mapping volumes to the model pt is better for memory, 
+    # but for standalone builds, copying in Dockerfile is fine.
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    container_name: legal-ai-frontend
+    ports:
+      - "8501:8501"
+    environment:
+      - FASTAPI_URL=http://api:8000/predict
+    depends_on:
+      - api
+    restart: unless-stopped
